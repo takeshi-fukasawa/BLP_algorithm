@@ -1,4 +1,4 @@
-# Replication code of "Fast and simple inner-loop algorithms of static / dynamic BLP estimations" (Fukasawa, 2024)
+# Replication code of "Fast and simple inner-loop algorithms of static / dynamic BLP estimations" (Fukasawa, 2026)
 This repository contains replication codes of the paper titled "Fast and simple inner-loop algorithms of static / dynamic BLP estimations" by Takeshi Fukasawa, investigating computationally efficient inner-loop algorithms for estimating static/dynamic BLP models. 
 It is composed of two folders. The first is "static_dynamic_BLP_algorithm", and it contains replication codes of the paper using MATLAB. The second is pyblp_test, and it slightly modifies the original pyBLP package (Version 0.13.0; Conlon and Gortmaker, 2020) so that we can introduce the new mapping $\delta$-(1) and flexible specifications regarding the spectral algorithm.
 
@@ -7,7 +7,6 @@ Note that the code relies on my other repository takeshi-fukasawa/spectral. If y
 ## static_dynamic_BLP_algorithm
 We can obtain the static BLP Monte Carlo simulation results by running the file "run_static_RCNL_main.m".
 Regarding dynamic BLP, we can obtain the dynamic BLP Monte Carlo simulation results by running the file "run_dynamic_BLP_main.m".
-Appendix A.2 of the paper shows numerical results for the case with large consumer heterogeneity. We can obtain the results by running "run_RCNL_main_hetero_test.m".
 
 ## pyblp_test
 Codes in the folder are built on the PyBLP package (version 0.13.0). Differences with the original codes are:
@@ -28,7 +27,7 @@ Because Anderson acceleration method for fixed point iterations is not directly 
 iteration=pyblp_test.Iteration('Anderson_acceleration',{'atol':1e-14,'scheme':2,'mem_size':5},new_delta_mapping=True)
 ```
 
-We can obtain the results of Fukasawa (2024), by running the following code:
+We can obtain the results of Fukasawa (2026), by running the following code:
 * "run_Nevo_est.py": Estimation using Nevo (2001)'s dataset
 * "run_BLP_est.py": Estimation using Berry et al. (1995,1999)'s dataset
 * "run_Nevo_est_spectral.py": Estimation using Nevo (2001)'s dataset, under different specifications of the spectral algorithm
@@ -167,5 +166,5 @@ def weight(x, weights):
 * Berry, S., Levinsohn, J., & Pakes, A. (1995). Automobile Prices in Market Equilibrium. Econometrica, 63(4), 841-890.
 * Berry, S., Levinsohn, J., & Pakes, A. (1999). Voluntary export restraints on automobiles: Evaluating a trade policy. American Economic Review, 89(3), 400-431.  
 * Conlon, C., & Gortmaker, J. (2020). Best practices for differentiated products demand estimation with pyblp. The RAND Journal of Economics, 51(4), 1108-1161.  
-* Fukasawa, T. (2024). Fast and simple inner-loop algorithms of static/dynamic BLP estimations. arXiv preprint arXiv:2404.04494.  
+* Fukasawa, T. (2026). Fast and simple inner-loop algorithms of static/dynamic BLP estimations. arXiv preprint arXiv:2404.04494.  
 * Nevo, A. (2001). Measuring market power in the ready-to-eat cereal industry. Econometrica, 69(2), 307-342.

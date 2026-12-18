@@ -26,6 +26,7 @@ large_hetero_spec=1;%%%%
 durable_spec=0;
 t_dependent_spectral_coef_spec=0;
 skip_contraction_spec=0;
+far_initial_delta_spec=0;
 
 n_draw=1;
 n_sim=1;
@@ -90,10 +91,10 @@ if large_hetero_spec==1
     
     CCP_table=round([s_ijt_ccp_true;s_i0t_ccp_true],4);
     filename=append(BLP_paper_figure_path,'Large_hetero_CCP.csv');
-    writematrix(CCP_table,filename)
+    %writematrix(CCP_table,filename)
     
     filename=append(BLP_paper_figure_path,'Large_hetero_results.csv');
-    writematrix(results_1,filename)
+    %writematrix(results_1,filename)
 
     %% Spectral vs SQUAREM
 
