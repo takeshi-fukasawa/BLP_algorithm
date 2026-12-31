@@ -1,4 +1,4 @@
-global s_jt_predict
+global s_jt_predict s_ijt
 
 %% Try Iaria & Wang (2025)'s hybrid algorithm
 %%% Fixed-point iteration => Newton
@@ -16,21 +16,22 @@ ITER_MAX=1000;
 
     delta=delta_initial0;
 
+    contraction_step=1;
     tic
     for iter=1:ITER_MAX
-        [resid,Jac]=func_for_Newton(delta,weight,mu_ijt_est,...
-        S_jt_data);
+        [resid]=func_for_Newton(delta,weight,mu_ijt_est,...
+                S_jt_data);
+
         DIST=max(abs(resid));
         if DIST<TOL
             break;
         else
-            
-                s_0t_predict=1-sum(s_jt_predict(:));
-                threshold=alpha0.*s_0t_predict.*min(s_jt_predict(:))./...
+            s_0t_predict=1-sum(s_jt_predict(:));
+            threshold=alpha0.*s_0t_predict.*min(s_jt_predict(:))./...
                     (2.64*J)...
                     .*s_0t_predict;
-                threshold=threshold.^(1/3);
-                %threshold=max(threshold,1e-1);%%%%
+            threshold=threshold.^(1/3);
+            %threshold=max(threshold,1e-1);%%%%
 
 
             if DIST>threshold
@@ -38,6 +39,10 @@ ITER_MAX=1000;
                 delta=delta+resid;
             else
                 iter_Newton=iter_Newton+1;
+
+                weighted_s_ijt=reshape(weight,1,ns).*s_ijt;%J*ns
+                Jac=-eye(J)+...
+                    reshape(s_ijt,J,ns)*reshape(weighted_s_ijt',ns,J)./reshape(s_jt_predict,J,1,1,1);
                 delta=delta-Jac\resid;
             end
         end

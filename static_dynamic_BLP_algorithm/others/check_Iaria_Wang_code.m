@@ -1,7 +1,7 @@
 %% Check Iaria and Wang (2025)'s function
 
 %% Set parameters
-J = 25;          % Number of products
+J = 100;          % Number of products
 K2 = 3;          % Number of coefficients with random coefficients
 NbsSample = 1000; % Number of simulation draws
 

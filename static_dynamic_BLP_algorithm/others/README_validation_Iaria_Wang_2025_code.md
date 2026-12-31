@@ -15,5 +15,18 @@ ms_all = exp_utility_all./(sum(exp_utility_all,1)+1);
 
 Code profiling (refer to profile_results/file2.html) indicates that this optimization alone provides a tenfold speedup in the market share calculation, fundamentally altering the assessment of the algorithm's overall efficiency.
 
+Note that the Jacobian computation can also be optimizable:
+
+```matlab
+% Original implementation
+dev_diff_ms=diag(ms)-(ms_all*diag(weight)*ms_all');
+
+% Implementation applied in PyBLP
+weighted_ms=reshape(weight,1,NbsSample).*ms_all;
+dev_diff_ms=diag(ms)-...
+    reshape(ms_all,J,NbsSample)*reshape(weighted_ms',NbsSample,J);
+```
+Code profiling indicates that this optimization can reduce the computational time required to compute the Jacobian by approximately a factor of 10.
+
 ## References
 * Iaria, A., & Wang, A. (2025). Real analytic discrete choice models of demand: Theory and implications. Econometric Theory, 41(5), 1080-1128.

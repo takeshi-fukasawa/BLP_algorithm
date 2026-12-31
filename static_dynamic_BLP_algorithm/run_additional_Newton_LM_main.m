@@ -6,7 +6,7 @@ G=1;
     %% Simulation 1
     J=25;% Number of products per nest
     beta_0=0;
-    iniital_scale=2;
+    initital_scale=2;
     far_initial_delta_spec=0;
 
 

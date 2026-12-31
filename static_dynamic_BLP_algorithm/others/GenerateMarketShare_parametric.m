@@ -24,10 +24,15 @@ function [diff_ms,dev_diff_ms] = GenerateMarketShare_parametric(...
             %% Compute a term corresponding to the Jacobian
             dev_diff_ms=diag(ms)-(ms_all*diag(weight)*ms_all');
 
-            %% More efficient code
+            %% Previously used implementation in my paper, but not always efficient
             J=size(ms,1);
             dev_diff_ms2=diag(ms)-(sum(reshape(weight,1,1,NbsSample).*reshape(ms_all,J,1,NbsSample).*...
                     reshape(ms_all,1,J,NbsSample),3));
+
+            %% The implementation introduced in PyBLP: Much more efficient than the previous two implementations
+            weighted_ms=reshape(weight,1,NbsSample).*ms_all;
+            dev_diff_ms3=diag(ms)-...
+                reshape(ms_all,J,NbsSample)*reshape(weighted_ms',NbsSample,J);
         end
     end
 end
